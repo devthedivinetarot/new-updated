@@ -216,6 +216,13 @@ src="/logo.png"
               >
                 <span className="relative z-10 text-base sm:text-lg">{isHydrated ? t('home.hero.ctaButton') : 'Know Your Fortune'}</span>
               </a>
+              {/* New Year written report — secondary CTA */}
+              <a
+                href="/reports"
+                className="mt-4 w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-[#e9b949]/70 px-6 py-3 text-base font-semibold text-[#f5d98a] transition-colors hover:bg-[#e9b949]/10"
+              >
+                ✨ Get New Year Report
+              </a>
               {/* Subtext below CTA */}
               <p className="mt-4 text-body-sm text-foreground-muted text-center font-sans px-4">
                 {isHydrated ? t('home.hero.ctaSubtext') : 'Maybe this is the answer you have been waiting for…'}
