@@ -219,9 +219,9 @@ src="/logo.png"
               {/* New Year written report — secondary CTA */}
               <a
                 href="/reports"
-                className="mt-4 w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-[#e9b949]/70 px-6 py-3 text-base font-semibold text-[#f5d98a] transition-colors hover:bg-[#e9b949]/10"
+                className={cn(buttonVariants({ variant: 'secondary', size: 'xl' }), 'mt-4 w-full sm:w-auto flex items-center justify-center gap-2 py-[18px]')}
               >
-                ✨ Get New Year Report
+                <span className="relative z-10 text-base sm:text-lg">✨ Get New Year Report</span>
               </a>
               {/* Subtext below CTA */}
               <p className="mt-4 text-body-sm text-foreground-muted text-center font-sans px-4">
