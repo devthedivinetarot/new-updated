@@ -5,15 +5,15 @@ import ClientLayout from "./client-layout";
 import ErrorBoundary from "@/components/system/ErrorBoundary";
 import FooterJsonLd from "@/components/layout/FooterJsonLd";
 import "./globals.css";
-import { headers } from 'next/headers';
 
+// NOTE (CPU fix, Nov 2026): this used to call headers() from next/headers,
+// which forced EVERY page to render on the server per request (no static
+// caching) and pushed the Vercel team over the Hobby Fluid Active CPU limit.
+// The middleware only sets 'x-next-nonce' on the RESPONSE, so headers() here
+// always returned null anyway — removing it changes no behaviour, and lets
+// Next.js pre-render pages as static HTML served from the CDN.
 function getNonce(): string | undefined {
-  try {
-    const nonce = headers().get('x-next-nonce');
-    return nonce || undefined;
-  } catch {
-    return undefined;
-  }
+  return undefined;
 }
 
 const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://thedivinetarotonline.com';
