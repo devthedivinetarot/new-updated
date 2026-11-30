@@ -123,16 +123,20 @@ export async function middleware(request: NextRequest) {
       "https://fonts.googleapis.com",
     ].join(' ');
 
+    // The root layout no longer reads a per-request nonce (reading headers()
+    // made every page dynamic and burned CPU). Without a nonce on Next.js's
+    // inline scripts, any nonce in the CSP makes the browser ignore
+    // 'unsafe-inline' and block hydration, so no nonce is sent here.
     const scriptSrc = isDev
       ? "'self' 'unsafe-inline' 'unsafe-eval'"
-      : `'nonce-${nonce}' 'unsafe-inline'`;
+      : "'self' 'unsafe-inline'";
 
     const csp = [
       `default-src 'self'`,
       `script-src ${scriptSrc}`,
       // In dev, inline Next.js scripts carry no nonce; a nonce here would make the
       // browser ignore 'unsafe-inline' and block hydration.
-      `script-src-elem ${scriptSrcElem}${isDev ? '' : ` 'nonce-${nonce}'`}`,
+      `script-src-elem ${scriptSrcElem}`,
       `style-src ${styleSrc}`,
       `font-src 'self' https://fonts.gstatic.com`,
       `img-src 'self' data: https:`,
