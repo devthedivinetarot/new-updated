@@ -1,3 +1,23 @@
+// Values copied from Vercel's "Sensitive" variables arrive as the literal text
+// "[SENSITIVE]". Treat those (and malformed public URLs) as unset so the build
+// and server don't crash on `new URL(...)`; the code already handles missing
+// values by switching those features off until a real value is set.
+for (const [key, value] of Object.entries(process.env)) {
+  if (typeof value !== 'string') continue;
+  const v = value.trim();
+  if (v === '[SENSITIVE]') {
+    delete process.env[key];
+    continue;
+  }
+  if (key.startsWith('NEXT_PUBLIC_') && key.endsWith('_URL') && v) {
+    try {
+      new URL(v);
+    } catch {
+      delete process.env[key];
+    }
+  }
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
