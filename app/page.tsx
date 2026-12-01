@@ -8,6 +8,9 @@ import WhySection from "@/components/home/WhySection";
 import FinalCTA from "@/components/home/FinalCTA";
 import NewYearReportBanner from "@/components/home/NewYearReportBanner";
 
+// Re-check published customer reviews every 5 minutes.
+export const revalidate = 300;
+
 export default function Page() {
   return (
     <HomePageClient>
