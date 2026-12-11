@@ -26,6 +26,9 @@ const nextConfig = {
     remotePatterns: [],
     domains: ['thedivinetarot.com', 'www.thedivinetarot.com'],
     formats: ['image/avif', 'image/webp'],
+    // Keep optimized remote images in Next's image cache for one week.
+    // This reduces repeat origin fetches; version image URLs when replacing assets.
+    minimumCacheTTL: 60 * 60 * 24 * 7,
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
@@ -54,6 +57,17 @@ const nextConfig = {
   },
   async headers() {
     return [
+      {
+        // Public tarot card artwork is not content-hashed, so use a bounded
+        // browser cache. Change filenames when replacing an image.
+        source: '/card_img/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=604800, stale-while-revalidate=86400',
+          },
+        ],
+      },
       {
         source: '/(.*)',
         headers: [
@@ -101,4 +115,3 @@ module.exports = withSentryConfig(nextConfig, {
     },
   },
 });
-
